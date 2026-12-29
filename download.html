@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Hive for Windows</title>
+  <meta name="description" content="Download Hive for Windows 10 and 11: file size, checksum, what the installer does, the Windows warning you will see, updating and uninstalling.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:title" content="Download Hive for Windows">
+  <meta property="og:description" content="Download Hive for Windows 10 and 11: file size, checksum, what the installer does, the Windows warning you will see, updating and uninstalling.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="mark" href="index.html"><img src="img/mark.webp" width="256" height="256" alt="Hive home"></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="download.html" aria-current="page">Download</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="band" style="padding-top:clamp(28px,5vw,72px)">
+      <div class="in download">
+        <div>
+          <h1>Download Hive</h1>
+          <p class="lead">One file. Everything Hive needs is inside it.</p>
+          <div class="get">
+            <a class="btn main" data-hive="link" href="https://github.com/zen1-1development/hive/releases/latest/download/Hive-Setup.exe" download><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4.500 19.500h15"/></svg><span>Download <span data-hive="name">Hive-Setup.exe</span></span></a>
+            <p>Hive is new and has not been tried on many PCs yet.<br>Windows will warn you when you open it. <a href="#warning">What to click</a></p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Version</dt><dd data-hive="version">2.0.2</dd></div>
+          <div><dt>Size</dt><dd data-hive="size">35 MB</dd></div>
+          <div><dt>Windows</dt><dd>10 or 11, 64-bit</dd></div>
+          <div><dt>Price</dt><dd>Free. AI companies bill you for their part. <a href="guide.html#costs">Costs</a></dd></div>
+          <div><dt>Also useful</dt><dd>Roblox Studio, and a key for at least one AI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="band" style="padding-top:0"><div class="in">
+    <section class="part">
+      <h2>What happens when you open it</h2>
+      <div class="plain">
+        <ol class="steps">
+          <li>Hive is copied to a folder called <code>Hive</code> in your user folder. It needs no administrator rights and about 200 MB of space.</li>
+          <li>You get a Hive shortcut on the desktop and in the Start menu.</li>
+          <li>Hive opens in its own window. Go to <b>AIs</b> and add your first key.</li>
+        </ol>
+        <p class="muted">Nothing is downloaded during the install, and Hive does not start with Windows.</p>
+      </div>
+    </section>
+
+    <section class="part" id="warning">
+        <h2>The Windows warning</h2>
+        <div class="plain">
+          <p>Hive is not signed. A signing certificate costs money every year, and without one Windows does not know who made the file. So SmartScreen stops it the first time. If you downloaded Hive from this page, this is how to go on:</p>
+        </div>
+        <div class="warned wide">
+          <figure>
+            <div class="win" aria-hidden="true"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span><u class="press">More info</u><div class="foot"><span>Don't run</span></div></div>
+            <figcaption><b>1. Click More info.</b> It is the small underlined text, not the button.</figcaption>
+          </figure>
+          <figure>
+            <div class="win" aria-hidden="true"><b>Windows protected your PC</b><span>App: <span data-hive="name">Hive-Setup.exe</span><br>Publisher: Unknown publisher</span><div class="foot"><span class="press">Run anyway</span><span>Don't run</span></div></div>
+            <figcaption><b>2. Check that it says <span data-hive="name">Hive-Setup.exe</span>, then click Run anyway.</b></figcaption>
+          </figure>
+        </div>
+        <p class="muted wide">These are drawings of the Windows message. Yours may look a little different.</p>
+        <h3>If your browser stops the download</h3>
+        <p class="measure">In Edge, point at the file in the downloads list, open the <b>…</b> menu, choose <b>Keep</b>, then <b>Show more</b> and <b>Keep anyway</b>. In Chrome, open the downloads list and choose to keep the file.</p>
+        <h3>If there is no Run anyway</h3>
+        <p class="measure">Your PC may have Smart App Control on, or be managed by a school or a company. Those block every unsigned app. Do not turn protection off just for Hive: use another PC, or ask whoever looks after this one.</p>
+    </section>
+
+    <section class="part" id="check">
+      <h2>Check the file</h2>
+      <div class="plain">
+        <p>This is the SHA-256 checksum. If yours is the same, you have exactly the file that was put here.</p>
+        <div class="sum"><code id="sum" data-hive="sha">aa6acd5d371c59892b0fd566ca34702091f8e49a2f07b348d574838b96c87a4c</code><button type="button" class="btn" data-copy="sum"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg><span aria-live="polite">Copy</span></button></div>
+        <p>To see yours, open PowerShell in your downloads folder and run:</p>
+        <div class="sum"><code id="cmd">Get-FileHash ".\<span data-hive="name">Hive-Setup.exe</span>"</code><button type="button" class="btn" data-copy="cmd"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg><span aria-live="polite">Copy</span></button></div>
+      </div>
+    </section>
+
+    <section class="part" id="update">
+      <h2>Update</h2>
+      <div class="plain">
+        <p>Download the new version and open it. It closes Hive, replaces the app and starts it again. Your agents, notes, chats, keys and settings stay as they are. Hive does not update itself.</p>
+      </div>
+    </section>
+
+    <section class="part" id="uninstall">
+      <h2>Uninstall</h2>
+      <div class="plain">
+        <ol class="steps">
+          <li>Open Windows <b>Settings</b>, then <b>Apps</b>, then <b>Installed apps</b>.</li>
+          <li>Find <b>Hive</b>, open its <b>…</b> menu and choose <b>Uninstall</b>.</li>
+          <li>Hive asks if you also want to delete your memory, chats and settings. If you leave that box empty, they stay in the <code>Hive</code> folder, and Hive finds them if you install it again.</li>
+        </ol>
+        <p>Your saved AI keys are always removed from this PC. They keep working until you also delete them on the AI company’s website.</p>
+        <p>Your agents stay too, in <code>.claude\agents</code> in your user folder and in your game folders, because Claude Code can use them as well. Delete them there if you do not want them.</p>
+      </div>
+    </section>
+    </div></div>
+  </main>
+  <footer class="foot-note">
+    <div class="in">
+      <p>Hive is an independent app. It is not made, endorsed or sponsored by Roblox, Anthropic, OpenAI, Google, SpaceXSI (formerly xAI), OpenRouter or Ollama. Their names belong to them and are used only to say what Hive works with. The pictures show the real app with an example game and example answers.</p>
+      <nav aria-label="More">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="guide.html#problems">Common problems</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hive privacy policy</title>
+  <meta name="description" content="What the Hive app and website store, what is sent and to whom, and how to delete it.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:title" content="Hive privacy policy">
+  <meta property="og:description" content="What the Hive app and website store, what is sent and to whom, and how to delete it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="mark" href="index.html"><img src="img/mark.webp" width="256" height="256" alt="Hive home"></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="download.html">Download</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="band" style="padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)">
+      <div class="in">
+        <h1>Privacy policy</h1>
+        <p class="lead" style="margin-top:16px">Hive has no account, no ads and no tracking. The people who make Hive don't receive your chats, notes, keys or games.</p>
+        <p class="muted" style="margin-top:14px">For the Hive app, version 2.0, and the Hive website. Last changed on 29 December 2026.</p>
+      </div>
+    </section>
+
+    <div class="band" style="padding-top:0"><div class="in">
+    <section class="part" id="what-stays-on-your-pc">
+      <h2>What stays on your PC</h2>
+      <div class="plain">
+        <p>Hive saves these things on your own PC, in the <code>Hive</code> folder in your user folder:</p>
+        <ul>
+          <li>your chats, with the pictures agents took in Studio</li>
+          <li>your notes and settings, and where the folders of your games are</li>
+          <li>your AI keys, encrypted by Windows for your Windows account. The last four characters stay readable, so you can tell your keys apart.</li>
+          <li>a short error log, and older versions of agents and notes you changed or deleted</li>
+        </ul>
+        <p>Your agents are saved in <code>.claude\agents</code>, in your user folder or in a game's folder. Paused agents are in <code>agents-paused</code> next to it.</p>
+      </div>
+    </section>
+    <section class="part" id="what-is-sent-to-an-ai">
+      <h2>What is sent to an AI</h2>
+      <div class="plain">
+        <p>An agent needs an AI to think. When you send a message, Hive sends this straight to the AI you picked for that agent:</p>
+        <ul>
+          <li>your message and the chat so far</li>
+          <li>the agent's instructions, and the names and descriptions of its team</li>
+          <li>the name of your game, and the name and number of its place in Studio</li>
+          <li>the names of the note topics and libraries you gave the agent</li>
+          <li>what the agent reads while it works: notes, scripts, objects, the output, pictures of your place and the names of other open places</li>
+          <li>your key for that AI, so that it knows whose account to bill</li>
+        </ul>
+        <p>A teammate gets its task from the agent that leads it. If you picked another AI for that teammate, the task and what the teammate reads go to that AI.</p>
+        <p>When you connect or check an AI, Hive sends it your key to ask which models you can use.</p>
+        <p>Nothing goes through a server of ours. Each company also sees your internet address, and has its own rules about how long it keeps things and what it uses them for:</p>
+        <ul>
+          <li>Claude: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a></li>
+          <li>ChatGPT: <a href="https://openai.com/policies/privacy-policy/">OpenAI</a></li>
+          <li>Gemini: <a href="https://policies.google.com/privacy">Google</a>. On the free tier, Google may use what you send to improve its products.</li>
+          <li>Grok: <a href="https://docs.x.ai/developers/faq/security">SpaceXSI, formerly xAI</a></li>
+          <li>OpenRouter: <a href="https://openrouter.ai/privacy">OpenRouter</a>, and the company whose model you pick there</li>
+          <li>Another AI that you add yourself: the owner of the address you filled in</li>
+        </ul>
+        <p>Hive uses these AIs through an API key. A company's rules for API use can differ from the rules for its own app, so check those too.</p>
+        <p>With Ollama and a model that runs on your PC, this stays on your PC.</p>
+      </div>
+    </section>
+    <section class="part" id="other-programs-hive-works-with">
+      <h2>Other programs Hive works with</h2>
+      <div class="plain">
+        <ul>
+          <li><b>Roblox Studio.</b> Hive talks to Studio on your own PC. Agents that may use Studio can search the Roblox store, read Roblox's guides and list your places without asking you. Studio sends those requests to <a href="https://en.help.roblox.com/hc/en-us/articles/115004630823">Roblox</a>. If you allow an agent to upload a picture, insert an asset, make something with Roblox's AI or save a place, that goes to Roblox too.</li>
+          <li><b>Claude Code.</b> Your agents are normal Claude Code agents, so Claude Code can use them. If you press "Open in Claude Code", Claude Code does the work and Anthropic's rules apply. If you let every Claude session use Hive's memory, Claude Code can read your notes and add to them.</li>
+          <li><b>Edge or Chrome.</b> Hive's window is drawn by <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Edge</a> or Google Chrome. Hive gives it its own folder, away from your normal browser. The browser may still contact its maker. On a PC with neither, Hive opens in your usual browser.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="when-you-share-a-team">
+      <h2>When you share a team</h2>
+      <div class="plain">
+        <p>Hive makes a file in your Downloads folder. It isn't sent anywhere until you send it. Your saved keys, chats and game folders are left out. Hive also looks for keys, email addresses and names in the text, but it can miss something, so read the text first.</p>
+      </div>
+    </section>
+    <section class="part" id="the-hive-website">
+      <h2>The Hive website</h2>
+      <div class="plain">
+        <p>The website has no cookies, no forms and no tracking of its own, and loads nothing from other companies. The website and the download are hosted by GitHub. GitHub sees the internet address of visitors, as every host does. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub's privacy statement</a></p>
+      </div>
+    </section>
+    <section class="part" id="delete-your-data">
+      <h2>Delete your data</h2>
+      <div class="plain">
+        <ul>
+          <li><b>One chat:</b> open its menu and choose <b>Delete</b>. It is gone for good.</li>
+          <li><b>A key:</b> remove that AI on the <b>AIs</b> page. Delete the key on the company's website too.</li>
+          <li><b>Agents and notes:</b> what you delete stays in the folders <code>data\trash</code> and <code>data\history</code> inside the <code>Hive</code> folder, so that you can get it back. Older versions of what you changed are in <code>data\history</code> too. Empty those folders to remove it for good.</li>
+          <li><b>Everything:</b> uninstall Hive and tick "Delete my memory, chats and settings too". Without the tick, uninstalling removes your saved keys and the window's folder, and keeps the rest. Either way your agents stay where they are until you delete them there, and so do team files you saved.</li>
+        </ul>
+        <p>We have no copy, so we can't look up, send or delete anything for you. For what an AI company has kept, ask that company.</p>
+      </div>
+    </section>
+    <section class="part" id="children">
+      <h2>Children</h2>
+      <div class="plain">
+        <p>Hive doesn't ask for your age or collect anything about you. The AI companies have their own age limits. If you are too young for one of them, use it only with a parent, if that company allows it.</p>
+      </div>
+    </section>
+    <section class="part" id="changes-and-questions">
+      <h2>Changes and questions</h2>
+      <div class="plain">
+        <p>If Hive starts to handle your data in another way, this page changes first, with a new date at the top.</p>
+        <p>Hive is made by zen1-1development. Ask questions on <a href="https://github.com/zen1-1development/hive/issues">Hive's page on GitHub</a>. Everyone can read what you write there, so leave out anything private.</p>
+      </div>
+    </section>
+    </div></div>
+  </main>
+  <footer class="foot-note">
+    <div class="in">
+      <p>Hive is an independent app. It is not made, endorsed or sponsored by Roblox, Anthropic, OpenAI, Google, SpaceXSI (formerly xAI), OpenRouter or Ollama. Their names belong to them and are used only to say what Hive works with. The pictures show the real app with an example game and example answers.</p>
+      <nav aria-label="More">
+        <a href="privacy.html" aria-current="page">Privacy policy</a>
+        <a href="guide.html#problems">Common problems</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
