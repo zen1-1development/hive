@@ -1,0 +1,2 @@
+# The same line ends on every system. sh trips over the ones of Windows.
+* text=auto eol=lf

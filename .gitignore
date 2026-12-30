@@ -1,0 +1,13 @@
+# What Hive makes when it runs in this folder
+/data
+/memory
+/library
+/thumbnails
+/backups
+/games
+/runtime
+/share
+/hive
+/app-old
+/app-new
+/dist
