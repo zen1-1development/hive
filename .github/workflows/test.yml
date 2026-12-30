@@ -1,0 +1,57 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Tests
+        working-directory: app
+        run: npm test
+
+      - name: Speed
+        if: success() || failure()
+        run: node build/speed.js
+
+      - name: Install, start, update and uninstall
+        if: (success() || failure()) && runner.os != 'Windows'
+        run: sh build/test-install.sh
+
+      - name: The same without Node on the computer
+        if: (success() || failure()) && runner.os != 'Windows'
+        run: sh build/test-install.sh --own-node
+
+      - name: The real keychain of macOS
+        if: (success() || failure()) && runner.os == 'macOS'
+        run: node build/test-keychain.js
+
+      - name: The real keyring of Linux
+        if: (success() || failure()) && runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libsecret-tools gnome-keyring dbus
+          dbus-run-session -- sh -c 'printf pretend | gnome-keyring-daemon --unlock --components=secrets >/dev/null && node build/test-keychain.js'
