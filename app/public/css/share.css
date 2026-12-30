@@ -1,0 +1,35 @@
+/* Share */
+.sh-page { min-height: 100%; }
+.sh-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.sh-side { position: sticky; top: 20px; }
+
+/* picking */
+.sh-group { display: grid; gap: 2px; } .sh-group h3 { font-size: .9rem; margin-bottom: 4px; }
+.sh-pick { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px; border-radius: var(--r); cursor: pointer; font-weight: 600; transition: background var(--t1); }
+.sh-pick:hover { background: var(--raised); } .sh-pick .small-text { font-weight: 400; white-space: nowrap; }
+.sh-pick.along { cursor: default; } .sh-pick input { width: 18px; height: 18px; flex: none; accent-color: var(--a2); }
+.sh-topics { display: flex; flex-wrap: wrap; gap: 8px; } .sh-topics .tag { min-height: 34px; padding-inline: 12px; font-size: .9rem; }
+
+/* what is inside */
+.sh-list { display: grid; }
+.sh-item { border-top: 1px solid var(--line); } .sh-item:last-child { border-bottom: 1px solid var(--line); }
+.sh-item summary { display: flex; align-items: center; gap: 12px; padding: 10px 4px; min-height: 52px; cursor: pointer; list-style: none; } .sh-item summary::-webkit-details-marker { display: none; }
+.sh-item summary > div { flex: 1; } .sh-item summary p { color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-item summary > .icon { color: var(--muted); transition: transform var(--t2) var(--spring); } .sh-item[open] summary > .icon { transform: rotate(180deg); } .sh-item summary:hover > .icon { color: var(--ink); }
+.sh-topic { width: 34px; display: grid; place-items: center; color: var(--cink); }
+.sh-open { display: grid; gap: 12px; padding: 4px 4px 16px; animation: rise var(--t2) var(--out); } .sh-open h4 { font-size: .95rem; margin-bottom: 6px; }
+.sh-text { margin: 0; padding: 12px 14px; max-height: 340px; overflow: auto; background: var(--bg); border-radius: var(--r); font: .84rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sh-warn { color: var(--bad); border-color: var(--bad); }
+.sh-page .note-box ul { margin: 4px 0; padding-left: 18px; } .sh-page .note-box li { overflow-wrap: anywhere; } .sh-page .note-box code, .sh-page li code { font-family: var(--mono); font-size: .86em; }
+
+/* adding */
+.sh-drop { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 340px; padding: 32px; text-align: center; border: 2px dashed var(--line); border-radius: var(--r2); background: var(--surface); }
+.sh-drop > .icon { color: var(--accent-ink); transition: transform var(--t2) var(--spring); } .sh-drop input:focus-visible + .btn { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.sh-over .sh-drop { border-color: var(--accent-ink); } .sh-over .sh-drop > .icon { transform: translateY(6px) scale(1.15); }
+.sh-over:not(:has(.sh-drop))::after { content: "Drop it to see what is inside"; position: fixed; inset: auto 0 32px; margin: auto; width: max-content; padding: 12px 20px; border-radius: var(--r); background: var(--honey); color: var(--on-accent); font-weight: 700; z-index: 5; pointer-events: none; }
+.sh-done { justify-items: start; } .sh-done h2:focus { outline: none; }
+
+/* Hive itself */
+.sh-hive { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: calc(var(--gap) * 1.2); border-top: 1px solid var(--line); } .sh-hive .grow { flex: 1 1 18rem; } .sh-hive h2 { font-size: 1.1rem; } .sh-hive p { margin-top: 3px; }
+
+@media (max-width: 1000px) { .sh-cols { grid-template-columns: minmax(0, 1fr); } .sh-side { position: static; } }
