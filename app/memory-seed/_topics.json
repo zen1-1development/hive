@@ -1,0 +1,15 @@
+{
+  "My style": { "about": "Your taste, in your words. Agents read it first.", "icon": "heart", "color": "red", "tags": ["preferences", "style"] },
+  "VFX": { "about": "Particles, beams, layers, brightness and budgets.", "icon": "spark", "color": "orange", "tags": ["vfx", "particles", "beams", "particleemitter", "flipbooks", "trails", "highlights"] },
+  "UI": { "about": "Windows, HUD, buttons, motion and phone sizes.", "icon": "window", "color": "cyan", "tags": ["ui", "hud", "layout", "responsive", "design-system", "fonts"] },
+  "SFX": { "about": "Sound effects, music, mixing and the Audio API.", "icon": "wave", "color": "purple", "tags": ["audio", "sound", "music", "sfx", "audio-api", "mixing"] },
+  "Animation": { "about": "Movement, rigs, timing and the 2027 joint change.", "icon": "run", "color": "pink", "tags": ["animation", "rigging", "ik", "keyframesequence", "easing", "locomotion"] },
+  "Models": { "about": "Pets, props, studs, Blender and importing.", "icon": "cube", "color": "yellow", "tags": ["modeling", "blender", "voxel", "import", "export", "stylised", "low-poly"] },
+  "World": { "about": "Maps, lighting, layout and streaming.", "icon": "map", "color": "green", "tags": ["world-building", "lighting", "terrain", "level-design", "environment", "materials"] },
+  "Scripting": { "about": "Luau structure, remotes, security and input.", "icon": "code", "color": "blue", "tags": ["luau", "scripting", "architecture", "remotes", "networking", "security", "anti-cheat", "server-authority"] },
+  "Saving": { "about": "Player data, session locks and purchases.", "icon": "database", "color": "cyan", "tags": ["datastore", "data", "receipts", "persistence", "session-locking"] },
+  "Performance": { "about": "Phone budgets, draw calls, memory and profiling.", "icon": "gauge", "color": "red", "tags": ["performance", "optimization", "mobile", "memory", "profiling", "budgets"] },
+  "Game design": { "about": "Core loop, first minute, economy and retention.", "icon": "gamepad", "color": "green", "tags": ["game-design", "economy", "retention", "progression", "balancing", "genre", "onboarding", "live-ops"] },
+  "Money": { "about": "Passes, products, odds rules and offers.", "icon": "coin", "color": "yellow", "tags": ["monetization", "game-passes", "pricing", "store", "paid-random-items"] },
+  "Studio and tools": { "about": "Studio MCP, testing and finding bugs.", "icon": "tool", "color": "purple", "tags": ["mcp", "studio", "tooling", "testing", "debugging", "open-cloud"] }
+}

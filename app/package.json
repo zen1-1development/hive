@@ -1,0 +1,11 @@
+{
+  "name": "hive",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Teams of AI agents for Roblox games, with a shared memory.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --stay",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
