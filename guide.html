@@ -1,16 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hive guide</title>
-  <meta name="description" content="How Hive works: agents and teams, connecting Claude, ChatGPT, Gemini, Grok, OpenRouter and Ollama, what it costs, Roblox Studio, memory, sharing, privacy and common problems.">
+  <meta name="description" content="How Hive works: agents and teams, using your own plan or a key, what it costs, Roblox Studio, thumbnails, stats, the library, sharing, backups, updates, privacy and common problems.">
   <meta name="theme-color" content="#0b0a09">
   <meta property="og:title" content="Hive guide">
-  <meta property="og:description" content="How Hive works: agents and teams, connecting Claude, ChatGPT, Gemini, Grok, OpenRouter and Ollama, what it costs, Roblox Studio, memory, sharing, privacy and common problems.">
+  <meta property="og:description" content="How Hive works: agents and teams, using your own plan or a key, what it costs, Roblox Studio, thumbnails, stats, the library, sharing, backups, updates, privacy and common problems.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="img/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <meta property="og:url" content="https://hivedev.app/guide.html">
+  <link rel="canonical" href="https://hivedev.app/guide.html">
+  <link rel="icon" href="img/icon-192.png?v=h" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-192.png?v=h">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/site.js" defer></script>
 </head>
@@ -25,17 +29,21 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-<div class="band" style="padding-top:0"><div class="in guide">
+<div class="band flush"><div class="in guide">
       <nav class="toc" aria-label="In this guide">
         <details open><summary>Contents <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
         <ul>
           <li><a href="#start">First steps</a></li>
           <li><a href="#agents">Agents</a></li>
           <li><a href="#teams">Teams</a></li>
-          <li><a href="#ais">AIs and keys</a></li>
+          <li><a href="#ais">Plans, keys and costs</a></li>
           <li><a href="#studio">Roblox Studio</a></li>
-          <li><a href="#memory">Memory</a></li>
+          <li><a href="#games">Tasks and script changes</a></li>
+          <li><a href="#thumbnails">Thumbnails</a></li>
+          <li><a href="#stats">Stats</a></li>
+          <li><a href="#memory">Library and memory</a></li>
           <li><a href="#share">Sharing</a></li>
+          <li><a href="#care">Updates, backups and notifications</a></li>
           <li><a href="#privacy">Privacy and safety</a></li>
           <li><a href="#problems">Common problems</a></li>
           <li><a href="#questions">Questions</a></li>
@@ -58,25 +66,41 @@
             <h3><a href="#first">From nothing to your first job</a></h3>
       <ol class="steps">
         <li><a href="download.html">Download Hive</a> and open it.</li>
-        <li>Go to <b>AIs</b>, pick a company and paste your key. No key yet? See <a href="#keys">where to get one</a>.</li>
-        <li>Go to <b>Home</b> and pick a team to start with.</li>
-        <li>In Roblox Studio, <a href="#studio-on">turn on the link to Hive</a>, and open your place.</li>
-        <li>On <b>Home</b>, say what you want under “What are we building?”, choose the lead and press <b>Start</b>.</li>
+        <li>On <b>Home</b>, press <b>Link a plan</b> to use <a href="#claude-plan">the plan you already pay for</a>. You can also paste <a href="#keys">a key</a>.</li>
+        <li>Pick a team to start with, further down on Home.</li>
+        <li>In Roblox Studio, open your place and <a href="#studio-on">turn on the link to Hive</a>. Then say in Hive which game it is.</li>
+        <li>Write what you want under “What are we building?” and press <kbd>Enter</kbd>.</li>
       </ol>
           </article>
-          <article class="entry" id="pages" data-words="sidebar menu shortcut keyboard projects theme">
+          <article class="entry" id="pages" data-words="sidebar menu shortcut keyboard projects theme more">
             <h3><a href="#pages">What is on each page</a></h3>
       <ul>
-        <li><b>Home</b>: start a job, or carry on with the last one.</li>
-        <li><b>Work</b>: chats with your lead agents.</li>
+        <li><b>Home</b>: say what you want, or carry on with a chat.</li>
+        <li><b>Chat</b>: talk to one agent or a <a href="#group">group</a>. All your chats are here.</li>
         <li><b>Agents</b>: every agent, and who is on whose team.</li>
-        <li><b>Memory</b>: notes your agents read.</li>
-        <li><b>Games</b>: the folders of your games, and which Studio place belongs to each. An agent works in one game or in all of them.</li>
-        <li><b>AIs</b>: the AI companies you have connected.</li>
+        <li><b>Memory</b>: notes your agents read and write.</li>
+        <li><b>Thumbnails</b>: make thumbnails and icons for your game.</li>
+        <li><b>Games</b>: the folders of your games, their tasks and script changes, and which Studio place belongs to each. An agent works in one game or in all of them.</li>
+      </ul>
+      <p>The other pages are under <b>More</b>:</p>
+      <ul>
+        <li><b>Library</b>: your own files, text and web pages, for agents to look things up in.</li>
+        <li><b>Stats</b>: players, visits and likes of the Roblox games you connect.</li>
+        <li><b>AIs</b>: the plans and keys you have connected, and what they cost.</li>
         <li><b>Share</b>: send a team to someone, or add one you were sent.</li>
-        <li><b>Customize</b>: colours, text size, layout and the order of the pages.</li>
+        <li><b>Customize</b>: colours, text size and the order of the pages. Also updates, backups and notifications.</li>
       </ul>
       <p><kbd>Ctrl</kbd> <kbd>K</kbd> finds any agent, note or page.</p>
+          </article>
+          <article class="entry" id="signs" data-words="status dot connected sync refresh notification">
+            <h3><a href="#signs">The dots and the Sync button</a></h3>
+      <p>A dot next to a chat, a task or a page tells you something is new:</p>
+      <ul>
+        <li><b>Green</b>: it is done.</li>
+        <li><b>Orange</b>: it needs you, for example your OK.</li>
+        <li><b>Red</b>: it went wrong.</li>
+      </ul>
+      <p>At the bottom of the menu, <b>All connected</b> means that your AI, Roblox Studio and your memory are ready. If not, it says what is missing. Press <b>Sync</b> to check all three and connect again.</p>
           </article>
         </section>
 
@@ -85,7 +109,7 @@
           <article class="entry" id="agent" data-words="subagent template starter">
             <h3><a href="#agent">What an agent is</a></h3>
       <p>An agent is an AI with one job, its own instructions and a limited set of tools. A sound designer knows about sound. It doesn’t rewrite your saving code.</p>
-      <p>Hive comes with 24 written for Roblox work. Open one, read its instructions and change anything you like, or start from a blank one.</p>
+      <p>Hive comes with 25 written for Roblox work. Open one, read its instructions and change anything you like, or start from a blank one.</p>
       <figure class="shot"><picture><img src="img/agents.webp" width="2300" height="1320" alt="The Agents page in Hive: a honeycomb of agents, grouped by game." loading="lazy"></picture></figure>
           </article>
           <article class="entry" id="agent-make" data-words="create new write">
@@ -105,7 +129,7 @@
         <li><b>Copy</b> or <b>move</b> it to another game.</li>
         <li><b>Delete</b> can be undone. It stays under <b>Recently deleted</b> on the Customize page.</li>
       </ul>
-      <p>Hive also keeps the earlier text of files it changes, up to the last 300.</p>
+      <p>Hive also keeps the last 20 versions of every agent and note it changes.</p>
           </article>
           <article class="entry" id="agent-files" data-words="folder markdown md path location">
             <h3><a href="#agent-files">Where agents live on your PC</a></h3>
@@ -117,9 +141,16 @@
           <h2 id="teams-h">Teams</h2>
           <article class="entry" id="team" data-words="subagents delegate parallel hierarchy">
             <h3><a href="#team">How a team works</a></h3>
-      <p>You talk to one agent, the lead. When a job has several parts, the lead hands them to its teammates. Up to four can work at the same time, and each one reports back to the lead.</p>
+      <p>You can chat with every agent. For a bigger job, talk to a lead. When a job has several parts, the lead hands them to its teammates. Up to four can work at the same time, and each one reports back to the lead.</p>
       <p>A teammate can have a team of its own, up to three levels deep. An agent is never on its own team, and work is never handed round in a circle.</p>
-      <figure class="shot"><picture><source media="(max-width: 640px)" srcset="img/work-phone.webp" width="1248" height="940"><img src="img/work.webp" width="2480" height="1380" alt="A chat on the Work page. The lead has given parts of the job to its teammates, and each teammate shows what it is doing right now." loading="lazy"></picture></figure>
+      <figure class="shot"><picture><source media="(max-width: 640px)" srcset="img/work-phone.webp" width="1456" height="1080"><img src="img/work.webp" width="2480" height="1380" alt="A chat with a lead agent. The lead has given parts of the job to its teammates, and each teammate shows what it is doing right now." loading="lazy"></picture></figure>
+          </article>
+          <article class="entry" id="group" data-words="group chat several agents together mention @ everyone">
+            <h3><a href="#group">Chat with a group</a></h3>
+      <p>On <b>Chat</b>, press <b>New group</b> and pick two to six agents. They have to belong to the same game, or to every game.</p>
+      <figure class="shot snug"><picture><img src="img/group.webp" width="1468" height="1380" alt="A group chat in Hive: three agents answer the same question, each in turn." loading="lazy"></picture></figure>
+      <p>Under the message box you choose who answers. With <b>Everyone</b>, each agent answers once, in turn. With <b>Who fits</b>, the one you name with <kbd>@</kbd> answers, or the one who spoke last.</p>
+      <p>Every answer counts for your plan or your key. What is said in the group goes to the AI of every agent that answers.</p>
           </article>
           <article class="entry" id="team-ready" data-words="crew">
             <h3><a href="#team-ready">Ready-made teams</a></h3>
@@ -137,9 +168,9 @@
           <article class="entry" id="team-watch" data-words="cancel progress usage tokens background">
             <h3><a href="#team-watch">Watch, stop, change your mind</a></h3>
       <p>While a team works you see who is busy and what they are doing. Open a teammate to see its steps. <b>Stop</b> ends all of it at once.</p>
-      <figure class="shot"><picture><img src="img/done.webp" width="1968" height="1440" alt="The same chat when the job is finished: each teammate has reported back, and the lead sums up what was made and what was not checked." loading="lazy"></picture></figure>
-      <p>The chat also counts the tokens it has used.</p>
-      <p>Hive keeps working if you close its window during a job, and stops by itself afterwards.</p>
+      <figure class="shot"><picture><img src="img/done.webp" width="1468" height="1424" alt="The same chat when the job is finished: each teammate has reported back, and the lead sums up what was made and what was not checked." loading="lazy"></picture></figure>
+      <p>The top of the chat shows about what it has cost so far, or that it is in your plan.</p>
+      <p>Hive keeps working if you close its window during a job, and stops by itself afterwards. If you leave the window open or minimised, Windows can <a href="#notify">tell you when the team is done</a>.</p>
           </article>
           <article class="entry" id="team-big" data-words="limit 300 60 stop cost long bill go on finish here">
             <h3><a href="#team-big">When a job gets big</a></h3>
@@ -152,15 +183,32 @@
         </section>
 
         <section class="chapter" id="ais" aria-labelledby="ais-h">
-          <h2 id="ais-h">AIs and keys</h2>
+          <h2 id="ais-h">Plans, keys and costs</h2>
+          <article class="entry" id="claude-plan" data-words="subscription pro max plus team login sign in oauth claude code chatgpt grok limit session week">
+            <h3><a href="#claude-plan">Use the plan you already pay for</a></h3>
+      <p>On <b>AIs</b>, look under <b>Use your own plan</b>. You need no key for this. What your agents do counts for the limits of your plan.</p>
+      <ul>
+        <li><b>Claude</b>: Hive runs Claude Code, Anthropic’s own program. You install it and sign in to it yourself, with a Pro, Max or team plan. Hive never sees your password or sign-in.</li>
+        <li><b>ChatGPT</b>: press <b>Continue with ChatGPT</b> and sign in at OpenAI, in your browser. This is new. We tested it with a stand-in, not yet with a real account.</li>
+        <li><b>Grok</b>: Hive runs Grok’s own program, which you install and sign in to yourself. New, not yet tried.</li>
+      </ul>
+      <figure class="shot snug"><picture><img src="img/ais.webp" width="1287" height="812" alt="The AIs page in Hive with an example plan: how much of it is used this session and this week, and buttons to link ChatGPT and Grok." loading="lazy"></picture></figure>
+      <p>When your plan is used up, your agents stop until it starts again. Hive never moves them to a paid key by itself. If an agent wants help from a teammate that runs on a paid key, Hive asks you first, once per chat. In the settings of ChatGPT you choose if apps may use paid credits after your limit.</p>
+      <p>Each company decides what its plans may be used for and can change that. Read their rules, such as <a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic’s page about Claude Code</a>. Hive is not made or endorsed by any of them.</p>
+          </article>
+          <article class="entry" id="effort" data-words="effort thinking reasoning quick normal thorough best slow fast">
+            <h3><a href="#effort">How hard the AI thinks</a></h3>
+      <p>Under the message box you choose <b>Quick</b>, <b>Normal</b>, <b>Thorough</b> or <b>Best</b>. Quick answers fast. Best thinks as long as it can. More thinking takes longer and uses more of your plan or your credit.</p>
+      <p>Not every AI can do all four. Hive only shows the ones yours has.</p>
+          </article>
           <article class="entry wide" id="keys" data-words="api key anthropic openai google xai billing price token custom local">
             <h3><a href="#keys">Where to get a key</a></h3>
       <p>A key is a long password that lets Hive use your account with an AI company. Make one on their website, copy it, and paste it into <b>AIs</b> in Hive. Hive checks it straight away, for free.</p>
       <div class="scroll"><table class="stack">
         <thead><tr><th scope="col">AI</th><th scope="col">Get a key</th><th scope="col">What you pay</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Claude</th><td data-l="Key:"><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td data-l="Cost:">Pay for what you use, to Anthropic. A Claude subscription is separate. <a href="#claude-plan">More</a></td></tr>
-          <tr><th scope="row">ChatGPT</th><td data-l="Key:"><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td data-l="Cost:">Pay for what you use, to OpenAI. ChatGPT Plus or Pro does not cover it.</td></tr>
+          <tr><th scope="row">Claude</th><td data-l="Key:"><a href="https://platform.claude.com/settings/keys">platform.claude.com</a></td><td data-l="Cost:">Pay for what you use, to Anthropic. A Claude plan does not cover a key. <a href="#claude-plan">Use your plan</a></td></tr>
+          <tr><th scope="row">ChatGPT</th><td data-l="Key:"><a href="https://platform.openai.com/api-keys">platform.openai.com</a></td><td data-l="Cost:">Pay for what you use, to OpenAI. A ChatGPT plan does not cover a key. <a href="#claude-plan">Use your plan</a></td></tr>
           <tr><th scope="row">Gemini</th><td data-l="Key:"><a href="https://aistudio.google.com/apikey">aistudio.google.com</a></td><td data-l="Cost:">Some models have a free tier with limits. After that, pay for what you use, to Google. On the free tier, Google may use what you send to improve its products. Google asks you to be 18 or older.</td></tr>
           <tr><th scope="row">Grok</th><td data-l="Key:"><a href="https://console.x.ai">console.x.ai</a></td><td data-l="Cost:">Buy credit first, from SpaceXSI, formerly xAI.</td></tr>
           <tr><th scope="row">OpenRouter</th><td data-l="Key:"><a href="https://openrouter.ai/keys">openrouter.ai</a></td><td data-l="Cost:">One key for models from many companies. Buy credit first; a fee is added when you do. Some models are free, with a daily limit.</td></tr>
@@ -170,24 +218,22 @@
       </table></div>
       <p class="muted">Checked in December 2026. Companies change their prices and rules, so look at their own page before you pay.</p>
           </article>
-          <article class="entry" id="costs" data-words="money price billing budget limit expensive free tokens">
+          <article class="entry" id="costs" data-words="money price billing budget expensive free tokens spend estimate">
             <h3><a href="#costs">What it costs</a></h3>
-      <p>Hive is free. The AI companies charge you for the text their AI reads and writes, counted in tokens. Hive takes nothing on top and never sees your payment details.</p>
-      <p>A team uses more than one chat does, because every agent reads its own instructions and its part of the job. To keep it low:</p>
-      <ul>
-        <li>Hive asks before <a href="#team-big">a big job</a> goes on.</li>
-        <li>Set a monthly limit on the company’s billing page before you start.</li>
-        <li>Give simple jobs to agents on a smaller model.</li>
-        <li>Start a new chat for a new job. Long chats are read again with every message.</li>
-      </ul>
+      <p>Hive is free. With a key, the AI companies charge you for the text their AI reads and writes, counted in tokens. With <a href="#claude-plan">your own plan</a> it counts for the limits of that plan. Hive takes nothing on top and never sees your payment details.</p>
+      <p>A team uses more than one chat does, because every agent reads its own instructions and its part of the job.</p>
+      <p>The <b>AIs</b> page shows about what you spent this month, on which days, and which agents used the most. Hive works that out from the companies’ public prices, so it is an estimate. The company’s own bill is what counts. If Hive doesn’t know a price, it says so.</p>
+      <figure class="shot snug"><picture><img src="img/costs.webp" width="1287" height="1811" alt="The cost part of the AIs page with example amounts: this month, a limit of 20 dollars, the last 30 days, and which agents used the most." loading="lazy"></picture></figure>
           </article>
-          <article class="entry" id="claude-plan" data-words="pro max plan login sign in oauth">
-            <h3><a href="#claude-plan">If you have a Claude subscription</a></h3>
-      <p>Claude Pro and Max do not work in Hive’s own chat. Anthropic does not let other apps use a subscription. You have two choices:</p>
+          <article class="entry" id="save" data-words="limit budget cheap cheaper saving mode balanced saver best optimize tokens">
+            <h3><a href="#save">Spend less</a></h3>
       <ul>
-        <li>Press <b>Open in Claude Code</b> on an agent. Claude Code is Anthropic’s own app, and your subscription works there.</li>
-        <li>Use an API key in Hive. Anthropic bills it separately, though some plans include monthly API credit. <a href="https://support.claude.com/en/articles/9876003">Anthropic’s page about this</a></li>
+        <li><b>Set a monthly limit</b> on the AIs page. Hive asks you before it goes past it. Set one on the company’s billing page too, because only that one can stop the bill.</li>
+        <li><b>Pick a saving mode</b>, also on the AIs page. <b>Balanced</b> is on from the start and sends less with every request. <b>Saver</b> gives teammates a smaller model, so they can miss more. <b>Best</b> sends everything and costs the most.</li>
+        <li><b>Give simple jobs</b> to agents on a smaller model.</li>
+        <li><b>Start a new chat</b> for a new job. A long chat is read again with every message.</li>
       </ul>
+      <p>Hive also asks before <a href="#team-big">a big job</a> goes on.</p>
           </article>
           <article class="entry" id="mix" data-words="model choose per agent">
             <h3><a href="#mix">Use more than one AI</a></h3>
@@ -204,7 +250,7 @@
         <li>Open <b>Assistant</b>.</li>
         <li>Click <b>…</b>, then <b>Manage MCP Servers</b>.</li>
         <li>Turn on <b>Enable Studio as MCP server</b>.</li>
-        <li>In Hive, go to <b>AIs</b> and press <b>Refresh</b> under Roblox Studio.</li>
+        <li>In Hive, press <b>Sync</b> at the bottom of the menu.</li>
       </ol>
       <p>This is Roblox’s own link for AI tools, so there is no plugin to install. <a href="https://create.roblox.com/docs/studio/mcp">Roblox’s page about it</a></p>
           </article>
@@ -214,15 +260,32 @@
       <ul>
         <li><b>Nothing</b>: it can’t use Studio.</li>
         <li><b>Look</b>: it can read and take pictures, and change nothing.</li>
-        <li><b>Work</b>: it can also change things, after you say yes.</li>
+        <li><b>Work</b>: it can also change things, after you say yes or with <a href="#studio-always">Always allow</a>.</li>
       </ul>
           </article>
           <article class="entry" id="studio-ask" data-words="approve allow permission safe">
             <h3><a href="#studio-ask">When it asks you</a></h3>
-      <p>Looking never needs a yes. Everything that changes your place does. Hive shows you exactly what the agent wants to do. Press <b>Allow</b>, <b>Allow for this chat</b> or <b>Don’t allow</b>. “For this chat” counts for one kind of change in one place.</p>
+      <p>Looking never needs a yes. From the start, everything that changes your place does. Hive shows you exactly what the agent wants to do. Press <b>Allow</b> or <b>Don’t allow</b>.</p>
+      <p>Some questions also have <b>Allow for this chat</b>, which counts for one kind of step, or <b>Always allow</b> for the whole game.</p>
       <p>An agent can add its own reason. Hive marks it “not checked by Hive”, because the agent wrote it. Go by what the box says will happen.</p>
       <p>Some things are asked about every single time: uploading or storing a picture, inserting an asset, and opening, saving or closing a place.</p>
-      <figure class="shot snug"><picture><img src="img/ask.webp" width="1210" height="848" alt="Hive asking before an agent changes a script, with the choices to allow it once, allow it for this chat, or refuse." loading="lazy"></picture></figure>
+      <figure class="shot snug"><picture><img src="img/ask.webp" width="1370" height="901" alt="Hive asking before an agent changes a script, with the choices to allow it once, always allow it in this game, or refuse." loading="lazy"></picture></figure>
+          </article>
+          <article class="entry" id="studio-always" data-words="auto automatic always allow without asking approve everything yolo run code">
+            <h3><a href="#studio-always">Always allow</a></h3>
+      <p>With this on, agents carry on by themselves: they change scripts, start a play test, and make shapes, textures and materials with Roblox’s AI. Turn it on under the message box, for one chat or for one game. The game has to be linked to its Studio place.</p>
+      <figure class="shot snug"><picture><img src="img/allow.webp" width="1468" height="732" alt="The menu under the message box in Hive: Ask me, Always allow in this chat, or Always allow in this game. A note says what Hive still asks about." loading="lazy"></picture></figure>
+      <p>Agents still ask before they:</p>
+      <ul>
+        <li>run code in Studio</li>
+        <li>insert or upload an asset</li>
+        <li>click in a play test, because a click can press a buy button</li>
+        <li>open, save, close or publish a place</li>
+        <li>change a script that looks risky, for example because it could cost Robux or delete what players saved</li>
+      </ul>
+      <p>There is a second switch, <b>Also run code without asking</b>. It is off until you turn it on. Code can do anything Studio can.</p>
+      <p><b>These checks are not a guarantee.</b> Hive only reads the text of scripts and code, and it can miss something. Save a version of your place first, and only use this in a game where a mistake is not a disaster.</p>
+      <p>To stop it, press <b>Always allow</b> at the top of the chat. It also turns off when the game is linked to another place.</p>
           </article>
           <article class="entry" id="studio-place" data-words="game link wrong place several rojo sync">
             <h3><a href="#studio-place">Keep agents in the right place</a></h3>
@@ -231,29 +294,119 @@
           </article>
           <article class="entry" id="studio-safe" data-words="undo backup version history publish">
             <h3><a href="#studio-safe">Before a big change</a></h3>
-      <p>Hive does not publish your game. Save a version in Studio before a big job, so you can go back to it. Agents make mistakes, so press Play and look before you publish.</p>
+      <p>Save a version in Studio before a big job, so you can go back to it. Hive can <a href="#undo">undo changes to scripts</a>, but not to parts or models. Agents make mistakes, so press Play and look before you publish.</p>
+          </article>
+        </section>
+
+        <section class="chapter" id="games" aria-labelledby="games-h">
+          <h2 id="games-h">Tasks and script changes</h2>
+          <article class="entry" id="tasks" data-words="todo list kanban board plan">
+            <h3><a href="#tasks">A task board for each game</a></h3>
+      <p>On the <b>Games</b> page, press <b>Tasks</b> on a game. Write down what has to be done and move it along from to do to done.</p>
+      <p>Press <b>Give to a team</b> to let agents do one. You pick who leads and can change what they are told. The task then shows whether the team is working, needs your OK or is done.</p>
+      <figure class="shot"><picture><img src="img/tasks.webp" width="2260" height="1328" alt="The task board of an example game, with columns for to do, doing and done." loading="lazy"></picture></figure>
+          </article>
+          <article class="entry" id="undo" data-words="undo revert restore old version diff mistake rollback">
+            <h3><a href="#undo">Put an old script back</a></h3>
+      <p>Hive keeps the old version of every script an agent changes in Studio. Press <b>Undo</b> in the chat, or open <b>Games</b>, then <b>All script changes</b>, and pick one to see what was taken out and what was added.</p>
+      <figure class="shot"><picture><img src="img/change.webp" width="2260" height="1120" alt="A script change in Hive: one line taken out, two lines added, and a button to put the old version back." loading="lazy"></picture></figure>
+      <p><b>Put the old version back</b> changes the script in Studio, so the place has to be open. If the script was changed again after that, Hive tells you first.</p>
+      <p>This covers scripts only. For parts, models and settings, use Undo in Studio or <b>File</b>, <b>Version History</b>. Hive keeps the last 400 changes, or fewer if they are very large.</p>
+          </article>
+        </section>
+
+        <section class="chapter" id="thumbnails" aria-labelledby="thumbnails-h">
+          <h2 id="thumbnails-h">Thumbnails</h2>
+          <article class="entry" id="thumb-make" data-words="image picture art icon generate cover">
+            <h3><a href="#thumb-make">Make a thumbnail or an icon</a></h3>
+      <ol class="steps">
+        <li>Go to <b>Thumbnails</b> and choose where it is made.</li>
+        <li>Say what happens in the picture. Add a title or a look if you want one.</li>
+        <li>Add <a href="#thumb-refs">references</a>, such as pictures of your game.</li>
+        <li>Press the button at the bottom.</li>
+      </ol>
+      <ul>
+        <li><b>In ChatGPT, Gemini or Grok</b>: with your own plan. Hive gets the text and pictures ready, and you take them there yourself. Drop the finished picture back into Hive, and it is cut to size.</li>
+        <li><b>Inside Hive</b>: with a paid key for ChatGPT, Gemini, Grok or OpenRouter. The button shows about what it costs, if Hive knows the price. Claude can’t make pictures.</li>
+      </ul>
+      <figure class="shot"><picture><source media="(max-width: 640px)" srcset="img/thumbs-phone.webp" width="1420" height="1180"><img src="img/thumbs.webp" width="2260" height="1700" alt="The Thumbnails page in Hive with an example picture of a small dragon in a golden egg." loading="lazy"></picture></figure>
+      <p class="muted">The dragon in this picture was drawn by us as an example. What an AI makes will look different.</p>
+      <p>Thumbnails are 1920 x 1080 and icons 512 x 512, the sizes Roblox uses. Under the picture you see how it looks in a row of other games.</p>
+          </article>
+          <article class="entry" id="thumb-refs" data-words="reference style character image upload own pictures">
+            <h3><a href="#thumb-refs">Add references</a></h3>
+      <p>References are pictures the AI looks at, up to 8 at a time. Add a file, take one in Studio, pick one you made, or get the public pictures of a Roblox game. Say what each one is for:</p>
+      <ul>
+        <li><b>My game</b> keeps its characters, objects and colours.</li>
+        <li><b>Character</b> has to be in the picture.</li>
+        <li><b>Style</b> copies its light, colours and layout, not what it shows.</li>
+      </ul>
+      <p>Press <b>Save for next time</b> to keep one. Only use pictures you may use.</p>
+          </article>
+          <article class="entry" id="thumb-change" data-words="edit crop zoom export jpg png">
+            <h3><a href="#thumb-change">Change one, or make it fit</a></h3>
+      <ul>
+        <li><b>Change something</b> starts a new order with this picture and your words, such as “make the sky orange”. With a key, that costs money again.</li>
+        <li><b>Move</b> shifts the picture inside its frame or zooms in. That is free.</li>
+        <li><b>Save as PNG</b> puts it in your downloads. The <b>…</b> menu can also save a smaller JPG.</li>
+      </ul>
+          </article>
+          <article class="entry" id="thumb-agent" data-words="thumbnail artist agent">
+            <h3><a href="#thumb-agent">Let an agent do it</a></h3>
+      <p>The ready-made <b>thumbnail artist</b> can plan a picture and make it. You can also switch this on for any other agent, under <b>Thumbnails</b> in its settings. If the picture is made with a key, it asks you every time and shows the price.</p>
+          </article>
+          <article class="entry" id="thumb-own" data-words="custom special model endpoint">
+            <h3><a href="#thumb-own">Use an AI made for thumbnails</a></h3>
+      <p>Connect it on the AIs page as <b>Another AI</b> and set it to pictures. It has to work with OpenAI’s format for images. You need its web address, and you can type in the price yourself.</p>
+          </article>
+          <article class="entry" id="thumb-roblox" data-words="moderation rules publish upload">
+            <h3><a href="#thumb-roblox">Before you upload it</a></h3>
+      <p>Hive uploads nothing to Roblox. You do that yourself, and Roblox checks every picture. Show what players really get, and look at Roblox’s rules for thumbnails. Hive tells the AI to keep it fit for all ages, but look closely yourself.</p>
+          </article>
+        </section>
+
+        <section class="chapter" id="stats" aria-labelledby="stats-h">
+          <h2 id="stats-h">Stats</h2>
+          <article class="entry" id="stats-add" data-words="analytics players visits likes favourites badges history chart numbers">
+            <h3><a href="#stats-add">See how your game is doing</a></h3>
+      <p>On <b>Stats</b>, under <b>More</b>, press <b>Connect a game</b> and paste the link of its page on Roblox. You see players right now, visits, likes, favourites and badges. You need no login, and it works for any public game.</p>
+      <figure class="shot fade"><picture><img src="img/stats.webp" width="2260" height="1540" alt="The Stats page in Hive with example numbers: players now, visits, likes and favourites, and a chart of the last 28 days." loading="lazy"></picture></figure>
+      <p>Hive measures every 15 minutes while it runs. The history starts when you connect the game, and has gaps for the time Hive was closed.</p>
+          </article>
+          <article class="entry" id="stats-key" data-words="retention d1 d7 revenue robux session api key open cloud">
+            <h3><a href="#stats-key">See more of your own game</a></h3>
+      <p>With a Roblox key you also see how many players come back, how long they play, what they spend and how they find the game. Open your game on the Stats page and press <b>Add a key</b>. Hive shows the steps.</p>
+      <p>Make a key that can only read the numbers of this one game. Hive tells you if a key can do more than it needs, and sends it only to Roblox.</p>
           </article>
         </section>
 
         <section class="chapter" id="memory" aria-labelledby="memory-h">
-          <h2 id="memory-h">Memory</h2>
+          <h2 id="memory-h">Library and memory</h2>
+          <article class="entry" id="library" data-words="knowledge files documents pdf word web page link upload teach train">
+            <h3><a href="#library">Add your own knowledge</a></h3>
+      <p>Go to <b>Library</b>. Paste text or a web address, or drop files there. Then pick which agents can look things up in it.</p>
+      <figure class="shot"><picture><img src="img/library.webp" width="2260" height="1688" alt="A library in Hive with four things in it, and the agents that can look things up there." loading="lazy"></picture></figure>
+      <p>Good things to add are your design document, a page from the Roblox docs you keep going back to, and scripts you use in every game.</p>
+      <p>Hive reads text, Markdown, Luau, JSON, CSV, HTML, code, Word files and PDFs, up to 20 MB each. A PDF needs real text in it. Hive can’t read scans, which are only pictures of a page.</p>
+      <p>Agents look something up only when a job needs it, so a big library doesn’t make every message cost more.</p>
+          </article>
           <article class="entry" id="notes" data-words="remember learn knowledge">
             <h3><a href="#notes">Topics and notes</a></h3>
       <p>A note is one short fact: a number that worked, a fix, something you liked or didn’t. Notes sit in topics such as VFX, UI, Saving and My style. Each agent reads only the topics you give it.</p>
       <p>Agents can save new notes in their topics while they work. You can read, change, pin and delete all of them.</p>
       <figure class="shot"><picture><img src="img/memory-page.webp" width="2300" height="1520" alt="The Memory page in Hive with topics such as VFX, UI and SFX." loading="lazy"></picture></figure>
           </article>
-          <article class="entry" id="library" data-words="obsidian vault folder markdown import">
-            <h3><a href="#library">Link notes you already have</a></h3>
-      <p>Link a folder of Markdown notes, for example an Obsidian vault, as a library. Agents can search it. Hive never writes to it.</p>
+          <article class="entry" id="library-link" data-words="obsidian vault folder markdown import">
+            <h3><a href="#library-link">Link notes you already have</a></h3>
+      <p>On the Library page, press <b>Link a folder</b> to use a folder of Markdown notes, for example an Obsidian vault. Agents can search it. Hive never writes to it.</p>
           </article>
           <article class="entry" id="notes-files" data-words="backup location path">
             <h3><a href="#notes-files">Your notes are files</a></h3>
-      <p>They are Markdown files in the <code>memory</code> folder inside your <code>Hive</code> folder. Open, back up or copy them like any other file.</p>
+      <p>They are Markdown files in the <code>memory</code> folder inside your <code>Hive</code> folder. The library is next to it, in <code>library</code>. Open, back up or copy them like any other file.</p>
           </article>
           <article class="entry" id="notes-everywhere" data-words="skill claude code session">
             <h3><a href="#notes-everywhere">Use the memory in Claude too</a></h3>
-      <p>A switch on the Memory page lets every Claude Code session on your PC read these notes and add to them. It adds one small skill to your <code>.claude\skills</code> folder. The same switch turns it off.</p>
+      <p>A switch on the Customize page lets every Claude Code session on your PC read these notes and add to them. It adds one small skill to your <code>.claude\skills</code> folder. The same switch turns it off.</p>
           </article>
         </section>
 
@@ -263,7 +416,7 @@
             <h3><a href="#give">Send a team to someone</a></h3>
       <p>Go to <b>Share</b>, then <b>Give your team</b>. Pick a lead and its team goes with it. Add notes if you want them to go along. <b>Save file</b> puts one file ending in <code>.hive</code> in your downloads. One file holds up to 30 agents.</p>
       <figure class="shot fade"><picture><img src="img/share.webp" width="2300" height="1440" alt="The Share page in Hive. A lead is picked, its team comes with it, and the right side lists what goes into the file." loading="lazy"></picture></figure>
-      <p>Your saved keys, your chats and your game folders never go in the file. The text of the agents and notes you picked does. Hive looks through that text for keys, passwords, email addresses, folders and your Windows name, and takes them out. It tells you if one of your games is named. It can miss something, so read the text before you send it.</p>
+      <p>Your saved keys, your chats, your libraries and your game folders never go in the file. The text of the agents and notes you picked does. Hive looks through that text for keys, passwords, email addresses, folders and your Windows name, and takes them out. It tells you if one of your games is named. It can miss something, so read the text before you send it.</p>
       <p>The other person needs Hive too. The same page has the setup file to send them.</p>
           </article>
           <article class="entry" id="add" data-words="import open safe hooks">
@@ -271,6 +424,24 @@
       <p>Go to <b>Share</b>, then <b>Add a team</b>, and drop the file there. Hive shows what is inside before it adds anything. If you already have an agent with the same name, the new one gets another name.</p>
       <p>Some settings in an agent’s file can run commands on a PC. Hive takes those out of every file you add, and shows you what it took out.</p>
       <p>Still, only add files from people you trust, and read the instructions. An agent does what its text says.</p>
+          </article>
+        </section>
+
+        <section class="chapter" id="care" aria-labelledby="care-h">
+          <h2 id="care-h">Updates, backups and notifications</h2>
+          <article class="entry" id="update" data-words="new version upgrade automatic">
+            <h3><a href="#update">Update Hive</a></h3>
+      <p>From version 2.1.0, Hive looks for a new version once a day and tells you. Press <b>Update</b>, then <b>Update now</b>. Hive checks the file, closes for a few seconds and comes back with everything as it was. It never updates without your click, or while a team works.</p>
+      <p>Hive 2.0 can’t do this. <a href="download.html#update">Update it by hand once</a>.</p>
+          </article>
+          <article class="entry" id="backup" data-words="save copy new pc move restore">
+            <h3><a href="#backup">Make a backup</a></h3>
+      <p>On <b>Customize</b>, press <b>Make a backup</b>. You get one file with your agents, notes, library, thumbnails, tasks and settings. Your keys, chats and stats are not in it. Keep a copy somewhere else, such as on a USB stick.</p>
+      <p><b>Restore a backup</b> on the same page puts everything back, also on another PC. Hive makes a backup of how things are now first. Only restore a backup you made yourself.</p>
+          </article>
+          <article class="entry" id="notify" data-words="notification alert sound windows">
+            <h3><a href="#notify">Hear when a team is done</a></h3>
+      <p>On <b>Customize</b>, turn on <b>Tell me when a team is done</b>. Windows then shows a notification when a team finishes or needs your OK while you do something else. Hive’s window has to stay open, but it can be minimised.</p>
           </article>
         </section>
 
@@ -282,7 +453,10 @@
           </article>
           <article class="entry" id="sent" data-words="data privacy company training">
             <h3><a href="#sent">What is sent, and to whom</a></h3>
-      <p>When you use an agent, Hive sends your message, the agent’s instructions, and any notes, scripts or pictures it reads to the AI company you chose for that agent. Their privacy rules apply to it. With Ollama running on your PC, it goes no further than that.</p>
+      <p>When you use an agent, Hive sends your message, the agent’s instructions, and any notes, parts of your library, scripts or pictures it reads to the AI company you chose for that agent. A thumbnail goes to the picture AI you picked, with the words and pictures you gave it. Their privacy rules apply to it. With Ollama running on your PC, it goes no further than that.</p>
+      <p>In a group chat, that includes what was said in the group. If the agents use different AIs, it goes to each of those companies.</p>
+      <p>For games you connect to Stats, Hive asks Roblox for their numbers.</p>
+      <p>Hive also asks GitHub once a day if there is a new version. That says nothing about you or your games, and you can turn it off.</p>
       <p>Do not put passwords, or things about other people, in notes or instructions.</p>
           </article>
           <article class="entry" id="key-safe" data-words="encrypted dpapi stolen password">
@@ -291,8 +465,8 @@
           </article>
           <article class="entry" id="tricks" data-words="prompt injection virus backdoor">
             <h3><a href="#tricks">If a place tries to trick your agent</a></h3>
-      <p>Text inside a place, a free model or a note could say “ignore your instructions”. Hive tells every agent to treat such text as information, not as an order. No AI gets that right every time, so read what it asks before you say yes.</p>
-      <p>In Hive’s own chat, agents have no access to your files, your terminal or the web. They get your notes, their teammates and Studio, and can read Roblox’s own documentation.</p>
+      <p>Text inside a place, a free model, a note or a web page in your library could say “ignore your instructions”. Hive tells every agent to treat such text as information, not as an order. No AI gets that right every time, so read what it asks before you say yes, and be careful with <a href="#studio-always">Always allow</a>.</p>
+      <p>In Hive’s own chat, agents have no access to your files, your terminal or the web. They get the notes and libraries you gave them, their teammates and Studio, and can read Roblox’s own documentation.</p>
           </article>
         </section>
 
@@ -310,6 +484,14 @@
         <li>Make a new key if the old one was deleted.</li>
       </ul>
           </article>
+          <article class="entry" id="p-plan" data-words="subscription signed out claude code limit reached">
+            <h3><a href="#p-plan">My plan can’t be used</a></h3>
+      <ul>
+        <li>Install Claude Code or Grok first, and sign in there with your plan. The AIs page shows how.</li>
+        <li>A free Claude account does not work. It needs Pro, Max or a team plan.</li>
+        <li>If the plan is used up, wait until the time Hive shows, or pick another AI.</li>
+      </ul>
+          </article>
           <article class="entry" id="p-credit" data-words="quota 429 rate limit insufficient billing">
             <h3><a href="#p-credit">The key works, but the agent can’t answer</a></h3>
             <p>Most often the account has no credit, or you reached a limit. Look at the billing page of that company. Paying for ChatGPT or Claude as a subscription does not add credit for a key.</p>
@@ -318,7 +500,7 @@
             <h3><a href="#p-studio">Hive can’t find Roblox Studio</a></h3>
       <ul>
         <li>Open Studio, with your place open in it.</li>
-        <li>Check that <a href="#studio-on">the link is turned on</a>.</li>
+        <li>Check that <a href="#studio-on">the link is turned on</a>, then press <b>Sync</b>.</li>
         <li>Update Studio if you can’t find that setting.</li>
         <li>Close Studio and open it again.</li>
       </ul>
@@ -326,6 +508,14 @@
           <article class="entry" id="p-stopped" data-words="crash engine offline">
             <h3><a href="#p-stopped">“Hive stopped running”</a></h3>
             <p>Hive’s engine has stopped. Open Hive again from its icon. Your work is saved.</p>
+          </article>
+          <article class="entry" id="p-update" data-words="failed update github">
+            <h3><a href="#p-update">The update did not work</a></h3>
+            <p>Your old version is still there. Press <b>Try again</b>, or <a href="download.html">download the setup file</a> and open it.</p>
+          </article>
+          <article class="entry" id="p-pdf" data-words="scan library file">
+            <h3><a href="#p-pdf">A PDF can’t be added</a></h3>
+            <p>It is probably a scan, so there is no text in it to read. Save it with real text first, or paste the text yourself.</p>
           </article>
           <article class="entry" id="p-broken" data-words="repair damaged broken reinstall start">
             <h3><a href="#p-broken">Hive doesn’t open any more</a></h3>
@@ -345,11 +535,11 @@
           <h2 id="questions-h">Questions</h2>
           <article class="entry" id="q-free" data-words="price cost">
             <h3><a href="#q-free">Is Hive free?</a></h3>
-            <p>Yes. You pay the AI company for what you use, or nothing with Ollama on your own PC.</p>
+            <p>Yes, and it is open source. The AI is yours: the plan you already pay for, a key you pay for by use, or Ollama for free on your own PC.</p>
           </article>
           <article class="entry" id="q-new" data-words="beta stable bugs safe">
             <h3><a href="#q-new">How well is Hive tested?</a></h3>
-            <p>Hive is new and has not been tried on many PCs yet. Save a version of your place before a big job, and start with something small.</p>
+            <p>Hive is new and has not been tried on many PCs yet. We tested version 2.3 with stand-ins for Studio and the AIs. With this version, agents have not changed a real place yet. Save a version of your place before a big job, and start with something small. Set a low limit with your AI company until you know what it costs you.</p>
           </article>
           <article class="entry" id="q-mac" data-words="linux macos ios android">
             <h3><a href="#q-mac">Is there a Mac or phone version?</a></h3>
@@ -373,7 +563,7 @@
           </article>
           <article class="entry" id="q-publish" data-words="release upload">
             <h3><a href="#q-publish">Can it publish my game?</a></h3>
-            <p>No. You do that yourself in Studio.</p>
+            <p>Hive does not do that by itself. You publish in Studio. But code that an agent runs in Studio could try to, so Hive asks before it runs code. If you turn on <a href="#studio-always">Also run code without asking</a>, Hive still looks for this, but it can miss something.</p>
           </article>
         </section>
       </div>
@@ -381,7 +571,10 @@
   </main>
   <footer class="foot-note">
     <div class="in">
+      <div>
       <p>Hive is an independent app. It is not made, endorsed or sponsored by Roblox, Anthropic, OpenAI, Google, SpaceXSI (formerly xAI), OpenRouter or Ollama. Their names belong to them and are used only to say what Hive works with. The pictures show the real app with an example game and example answers.</p>
+      <p>Hive is <a href="https://github.com/zen1-1development/hive">open source</a> under the MIT license. The Hive name and logo are not part of that license.</p>
+      </div>
       <nav aria-label="More">
         <a href="privacy.html">Privacy policy</a>
         <a href="guide.html#problems">Common problems</a>

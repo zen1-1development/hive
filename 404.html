@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found - Hive</title>
   <meta name="description" content="This page does not exist.">
@@ -9,36 +11,39 @@
   <meta property="og:title" content="Page not found - Hive">
   <meta property="og:description" content="This page does not exist.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="img/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/icon-192.png">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <link rel="icon" href="/img/icon-192.png?v=h" type="image/png">
+  <link rel="apple-touch-icon" href="/img/icon-192.png?v=h">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
   <header class="top">
-    <a class="mark" href="index.html"><img src="img/mark.webp" width="256" height="256" alt="Hive home"></a>
+    <a class="mark" href="/index.html"><img src="/img/mark.webp" width="256" height="256" alt="Hive home"></a>
     <nav aria-label="Pages">
-      <a href="index.html">Home</a>
-      <a href="guide.html">Guide</a>
-      <a href="download.html">Download</a>
+      <a href="/index.html">Home</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/download.html">Download</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
 <section class="band">
-      <div class="in words" style="margin-inline:auto">
+      <div class="in words centred">
         <h1>This page does not exist</h1>
-        <p>Try the <a href="guide.html">guide</a>, or go to the <a href="index.html">home page</a>.</p>
+        <p>Try the <a href="/guide.html">guide</a>, or go to the <a href="/index.html">home page</a>.</p>
       </div>
     </section>
   </main>
   <footer class="foot-note">
     <div class="in">
+      <div>
       <p>Hive is an independent app. It is not made, endorsed or sponsored by Roblox, Anthropic, OpenAI, Google, SpaceXSI (formerly xAI), OpenRouter or Ollama. Their names belong to them and are used only to say what Hive works with. The pictures show the real app with an example game and example answers.</p>
+      <p>Hive is <a href="https://github.com/zen1-1development/hive">open source</a> under the MIT license. The Hive name and logo are not part of that license.</p>
+      </div>
       <nav aria-label="More">
-        <a href="privacy.html">Privacy policy</a>
-        <a href="guide.html#problems">Common problems</a>
-        <a href="download.html">Download</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/guide.html#problems">Common problems</a>
+        <a href="/download.html">Download</a>
       </nav>
     </div>
   </footer>
