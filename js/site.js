@@ -1,4 +1,4 @@
-// Hive website. Everything can be read without this file; it adds the team picker, the guide's search and Copy.
+// Hive website. Everything can be read without this file; it adds the team picker, the guide's search, Copy, and movement for browsers without scroll-driven animations.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -26,6 +26,14 @@
       }
       comb.replaceChildren(...rows);
       comb.classList.add('laid');
+      // Where each hexagon flies in from: out of the middle and from below. Upper rows close up first.
+      const wide = n > 4, mid = (n - 0.5) / 2;
+      cells.forEach((c, i) => {
+        const row = Math.floor(i / n), dx = (i % n) + (row % 2) / 2 - mid;
+        c.style.setProperty('--x', `${Math.round(dx * cell * (wide ? 0.6 : 0.45))}px`);
+        c.style.setProperty('--y', `${Math.round(cell * (wide ? 0.9 + Math.abs(dx) * 0.25 : 0.5))}px`);
+        c.style.setProperty('--k', (row / rows.length * 0.75 + Math.abs(dx) / mid * 0.25).toFixed(2));
+      });
       if (cells.includes(focus)) focus.focus({ preventScroll: true });
     };
     new ResizeObserver(lay).observe(comb);
@@ -49,6 +57,45 @@
       cells.forEach((c) => { c.classList.toggle('in-crew', names.includes(c.dataset.id)); c.setAttribute('aria-pressed', String(c.dataset.id === names[0])); });
       tell(b.dataset.title, b.dataset.about);
     }));
+  }
+
+  /* ---------- scrolling, for browsers that can't do it in CSS ---------- */
+  if (!(window.CSS && CSS.supports('(animation-timeline: view()) and (animation-range: cover)')) && window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('watch');
+    const things = $$('.words > *, .come, .part > *, .chapter > h2, .entry .shot, .end > *, .cell');
+    const eye = new IntersectionObserver((all) => all.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {
+      if (isIntersecting || r.bottom < 0) {
+        eye.unobserve(el);
+        if (!el.classList.contains('away')) return; // was on screen from the start, so it stays as it is
+        el.classList.add('near-t');
+        el.classList.remove('away');
+        setTimeout(() => el.classList.remove('near-t'), 1500);
+      } else el.classList.add('away');
+    }), { rootMargin: '0px 0px -8% 0px' });
+    things.forEach((el) => eye.observe(el));
+  }
+
+  /* ---------- download: your own system first ---------- */
+  const systems = $('.systems');
+  if (systems) {
+    const all = $$('button', systems);
+    const show = (id) => {
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.for === id)));
+      $$('[data-os]').forEach((el) => el.classList.toggle('now', el.dataset.os === id));
+    };
+    all.forEach((b) => b.addEventListener('click', () => show(b.dataset.for)));
+    // Phones, tablets and Chromebooks can't run Hive, so they get the normal order. An iPad says it is a Mac, but has a touch screen.
+    const ua = navigator.userAgent;
+    const mine = /Android|iPhone|iPad|CrOS/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? '' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : '';
+    const first = all.find((b) => b.dataset.for === mine);
+    if (first) { systems.prepend(first); show(mine); }
+    // A link to a part of another system shows that system.
+    const follow = () => {
+      const to = document.getElementById(location.hash.slice(1)), os = to?.closest('[data-os]')?.dataset.os;
+      if (os && !to.closest('.now')) { show(os); to.scrollIntoView(); }
+    };
+    follow();
+    addEventListener('hashchange', follow);
   }
 
   /* ---------- copy ---------- */
